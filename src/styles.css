@@ -126,3 +126,10 @@
 #root{position:relative;min-height:100dvh;background:#190b52}
 #root>.scene{width:100%}
 #root>.scene+ .scene{position:absolute;inset:0}
+
+/* Both gift states stay mounted and decoded throughout the countdown. At 1,
+   crossfade to the open lid without requesting a new image from mobile Safari. */
+.giftbox-3d .gift-closed,.giftbox-3d .gift-open{position:absolute;inset:0;transition:opacity .16s ease,transform .42s cubic-bezier(.15,.9,.25,1)}
+.giftbox-3d .gift-open{opacity:0;transform:scale(.88);animation:none}
+.giftbox-3d.open .gift-closed{opacity:0;transform:scale(.94);animation:none}
+.giftbox-3d.open .gift-open{opacity:1;transform:scale(1.04);animation:none;filter:drop-shadow(0 0 45px #ffd166) brightness(1.12)}
