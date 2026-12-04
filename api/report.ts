@@ -1,5 +1,5 @@
 import type {VercelRequest,VercelResponse} from '@vercel/node';
-import allocations from '../src/data/employeeAllocations.json';
+import allocations from '../src/data/employeeAllocations.json' with {type:'json'};
 import {currentPeriod,database,json,requireMethod} from './_lib.js';
 
 export default async function handler(request:VercelRequest,response:VercelResponse){
