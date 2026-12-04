@@ -119,3 +119,4 @@
 .scanner video{transform-origin:center;transition:transform .18s ease}
 .camera-zoom{position:absolute;z-index:9;left:50%;bottom:18px;transform:translateX(-50%);width:78%;display:flex;align-items:center;gap:10px;padding:8px 13px;border-radius:99px;background:#061532d9;border:1px solid #ffffff70;color:#fff;font-size:1.15rem;font-weight:900;backdrop-filter:blur(8px)}
 .camera-zoom input{width:100%;min-width:0;accent-color:#ffd166;touch-action:pan-x}
+.manual-entry{width:min(100%,360px);display:grid;grid-template-columns:1fr auto;gap:10px;text-align:left}.manual-entry label{grid-column:1/-1;font-weight:800;color:#ffe9b2}.manual-entry input{min-width:0;min-height:56px;border:2px solid #ffd166;border-radius:16px;padding:0 16px;background:#fff;color:#211225;font-size:1.2rem;font-weight:800;outline:none}.manual-entry .btn{min-height:56px;box-shadow:0 6px 0 #b64b00}.manual-entry .btn:disabled{opacity:.55;cursor:not-allowed}
