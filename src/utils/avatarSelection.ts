@@ -1,0 +1,2 @@
+import type {Gender} from '../types';
+export function avatarFor(gender:Gender,index:number,preference?:string){if(preference){if(/^\/(assets\/avatars\/(male|female)\/(male|female)-\d{2}\.png)$/.test(preference))return preference;} const category=gender==='male'?'male':gender==='female'?'female':index%2===0?'male':'female'; return `/assets/avatars/${category}/${category}-${String(index%15+1).padStart(2,'0')}.png`;}

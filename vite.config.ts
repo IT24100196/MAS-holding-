@@ -1,0 +1,4 @@
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+import { VitePWA } from 'vite-plugin-pwa';
+export default defineConfig({plugins:[react(),VitePWA({registerType:'prompt',includeAssets:['assets/avatars/**/*.png'],manifest:{name:"Vidiyal's Secret Santa",short_name:'Secret Santa',description:'Vidiyal Christmas 2026 Secret Santa',theme_color:'#071B42',background_color:'#071B42',display:'standalone',orientation:'portrait',start_url:'/',icons:[{src:'/icon.svg',sizes:'any',type:'image/svg+xml',purpose:'any maskable'}]},workbox:{globPatterns:['**/*.{js,css,html,svg,png,webp}'],navigateFallback:'/index.html',runtimeCaching:[{urlPattern:/employeeAllocations\.json$/,handler:'NetworkFirst',options:{cacheName:'allocation-data',expiration:{maxEntries:1,maxAgeSeconds:86400}}}]}})]});

@@ -1,0 +1,2 @@
+import {describe,expect,it} from 'vitest'; import {parseOCRNumber} from '../src/utils/numberValidation';
+describe('parseOCRNumber',()=>{it.each([1,24,86])('accepts %i',n=>expect(parseOCRNumber(String(n),90)).toMatchObject({ok:true,number:n}));it.each([0,87,100])('rejects %i',n=>expect(parseOCRNumber(String(n),90).ok).toBe(false));it('rejects ambiguity',()=>expect(parseOCRNumber('12 13',90).ok).toBe(false));it('rejects low confidence',()=>expect(parseOCRNumber('42',30).ok).toBe(false));});
