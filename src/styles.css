@@ -112,6 +112,7 @@
 @media(max-width:640px){.admin-shell{padding:15px}.admin-login{padding:25px}.admin-panel{padding:19px}.admin-panel header{flex-direction:column}.admin-summary{grid-template-columns:1fr 1fr}.admin-actions button{width:100%}}
 @media print{body{background:#fff!important}.admin-shell{padding:0;background:#fff}.admin-panel{width:100%;padding:0;border:0;box-shadow:none}.admin-panel>header,.admin-summary,.no-print{display:none!important}.admin-table-wrap{overflow:visible;border-radius:0}.admin-table-wrap table{min-width:0}.admin-table-wrap th{background:#25143e!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 .local-login-note{padding:10px 12px;border-radius:10px;background:#fff7dc;color:#6d4b00!important;border:1px solid #f0d177;font-size:.86rem;font-weight:700}
+.admin-table-wrap .admin-row-reset{min-height:36px;padding:7px 11px;border:0;border-radius:9px;display:inline-flex;align-items:center;gap:6px;background:#a61c3c;color:#fff;font-weight:800;cursor:pointer}.admin-table-wrap .admin-row-reset svg{width:16px;height:16px}.admin-table-wrap .admin-row-reset:disabled{opacity:.5;cursor:not-allowed}
 
 /* Camera-only zoom: the slider enlarges the preview and the matching center
    crop is sent to OCR, without requiring Safari page zoom. */
