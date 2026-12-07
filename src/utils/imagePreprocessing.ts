@@ -18,7 +18,10 @@ export async function preprocessImages(source:string){
  grayContext.putImageData(pixels,0,0);
  const binary=document.createElement('canvas');binary.width=width;binary.height=height;
  const binaryContext=binary.getContext('2d')!;const binaryPixels=new ImageData(new Uint8ClampedArray(pixels.data),width,height);
- for(let i=0;i<binaryPixels.data.length;i+=4){const value=binaryPixels.data[i]>145?255:0;binaryPixels.data[i]=binaryPixels.data[i+1]=binaryPixels.data[i+2]=value}
+ const normalizedHistogram=new Uint32Array(256);for(let i=0;i<binaryPixels.data.length;i+=4)normalizedHistogram[binaryPixels.data[i]]++;
+ let backgroundWeight=0,backgroundSum=0,bestVariance=-1,threshold=145;const normalizedTotal=width*height;let totalSum=0;for(let value=0;value<256;value++)totalSum+=value*normalizedHistogram[value];
+ for(let value=0;value<256;value++){backgroundWeight+=normalizedHistogram[value];if(!backgroundWeight)continue;const foregroundWeight=normalizedTotal-backgroundWeight;if(!foregroundWeight)break;backgroundSum+=value*normalizedHistogram[value];const backgroundMean=backgroundSum/backgroundWeight;const foregroundMean=(totalSum-backgroundSum)/foregroundWeight;const variance=backgroundWeight*foregroundWeight*(backgroundMean-foregroundMean)**2;if(variance>bestVariance){bestVariance=variance;threshold=value}}
+ for(let i=0;i<binaryPixels.data.length;i+=4){const value=binaryPixels.data[i]>threshold?255:0;binaryPixels.data[i]=binaryPixels.data[i+1]=binaryPixels.data[i+2]=value}
  binaryContext.putImageData(binaryPixels,0,0);
  return[imageDataUrl(binary),imageDataUrl(grayscale),imageDataUrl(original)];
 }
