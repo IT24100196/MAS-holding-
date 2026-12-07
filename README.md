@@ -12,7 +12,7 @@ Camera access requires HTTPS outside localhost. Deploy through Vercel so the inc
 
 ## Real allocation data
 
-`src/data/employeeAllocations.json` contains the 89 organiser-provided employees in approved number order. The import helper accepts the source workbook and assigns one of 15 matching male or female avatars. Commit the generated JSON so mappings never reshuffle at runtime. Obtain company approval before publishing personal information.
+`src/data/employeeAllocations.json` contains the 88 organiser-provided employees in approved number order. The import helper accepts the source workbook and assigns one of 15 matching male or female avatars. Commit the generated JSON so mappings never reshuffle at runtime. Obtain company approval before publishing personal information.
 
 The provided archive supplied the avatar PNGs. If future assets arrive as validated sprite sheets, put them in `references/` and run `npm run prepare:avatars`.
 
@@ -45,4 +45,4 @@ The **Generate PDF** action opens the browser print dialog, where desktop and mo
 
 ## Testing notes
 
-Automated tests cover parsing, invalid/ambiguous numbers, allocation uniqueness, all 89 lookups, and avatar categories. The production build verifies TypeScript and PWA generation. Physical testing on iPhone Safari and Android Chrome, camera permission denial, rotated/blurry images, install prompts, admin authentication, report recording, period reset, PDF output, and real printed cards must still be completed before the event.
+Automated tests cover parsing, invalid/ambiguous numbers, allocation uniqueness, all 88 lookups, and avatar categories. The production build verifies TypeScript and PWA generation. Physical testing on iPhone Safari and Android Chrome, camera permission denial, rotated/blurry images, install prompts, admin authentication, report recording, period reset, PDF output, and real printed cards must still be completed before the event.

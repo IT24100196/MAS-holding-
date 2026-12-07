@@ -15,8 +15,8 @@ source_rows = [
     for row in sheet.iter_rows(min_row=3, values_only=True)
     if any(value is not None for value in row)
 ]
-if len(source_rows) != 89:
-    raise ValueError(f"Expected exactly 89 employees, received {len(source_rows)}")
+if len(source_rows) != 88:
+    raise ValueError(f"Expected exactly 88 employees, received {len(source_rows)}")
 
 avatar_counts = {"male": 0, "female": 0}
 allocations = []

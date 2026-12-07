@@ -604,22 +604,15 @@
   {
     "number": 87,
     "employeeId": "EXEC087",
-    "employeeName": "Janany Vijayakumar",
-    "gender": "female",
-    "avatar": "/assets/avatars/female/female-13.png"
-  },
-  {
-    "number": 88,
-    "employeeId": "EXEC088",
     "employeeName": "Maristan Atthanas Sebaratnam",
     "gender": "male",
     "avatar": "/assets/avatars/male/male-15.png"
   },
   {
-    "number": 89,
-    "employeeId": "EXEC089",
+    "number": 88,
+    "employeeId": "EXEC088",
     "employeeName": "Dhivya Murugaih",
     "gender": "female",
-    "avatar": "/assets/avatars/female/female-14.png"
+    "avatar": "/assets/avatars/female/female-13.png"
   }
 ]

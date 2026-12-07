@@ -1,5 +1,5 @@
 import type {GameState} from '../types';
-export const ALLOCATION_VERSION='executives-2026-v2-89'; const KEY='vidiyal-secret-santa-result';
+export const ALLOCATION_VERSION='executives-2026-v3-88'; const KEY='vidiyal-secret-santa-result';
 export type SavedResult={participantName:string;confirmedNumber:number;employeeId:string;completionStatus:true;allocationVersion:string;revealToken?:string};
 export function createRevealToken(){return `${crypto.randomUUID()}-${crypto.randomUUID()}`}
 export function saveResult(state:GameState,revealToken:string){if(!state.employee||!state.detectedNumber)return;localStorage.setItem(KEY,JSON.stringify({participantName:state.participantName,confirmedNumber:state.detectedNumber,employeeId:state.employee.employeeId,completionStatus:true,allocationVersion:ALLOCATION_VERSION,revealToken}));}

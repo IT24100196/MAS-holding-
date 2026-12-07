@@ -1,5 +1,5 @@
 export type ParseResult={ok:true;number:number;confidence:number}|{ok:false;reason:string};
-export function parseOCRNumber(text:string,confidence=100):ParseResult{const matches=text.match(/\d+/g)??[]; if(matches.length!==1)return{ok:false,reason:matches.length?'Multiple numbers detected':'No clear number detected'}; const normalized=matches[0].replace(/^0+(?=\d)/,''); const number=Number(normalized); if(!Number.isInteger(number)||number<1||number>89)return{ok:false,reason:'Lucky number must be between 1 and 89'}; return{ok:true,number,confidence};}
+export function parseOCRNumber(text:string,confidence=100):ParseResult{const matches=text.match(/\d+/g)??[]; if(matches.length!==1)return{ok:false,reason:matches.length?'Multiple numbers detected':'No clear number detected'}; const normalized=matches[0].replace(/^0+(?=\d)/,''); const number=Number(normalized); if(!Number.isInteger(number)||number<1||number>88)return{ok:false,reason:'Lucky number must be between 1 and 88'}; return{ok:true,number,confidence};}
 
 export function selectOCRConsensus(readings:Array<{text:string;confidence:number}>):ParseResult{
  const valid=readings.map(({text,confidence})=>parseOCRNumber(text,confidence)).filter((result):result is Extract<ParseResult,{ok:true}>=>result.ok);
